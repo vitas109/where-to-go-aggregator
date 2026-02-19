@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/newsFragment">
+
+    <fragment
+        android:id="@+id/newsFragment"
+        android:name="com.wheretogo.app.ui.news.NewsFragment"
+        android:label="@string/navigation_news"
+        tools:layout="@layout/fragment_news" />
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="com.wheretogo.app.ui.search.SearchFragment"
+        android:label="@string/navigation_search"
+        tools:layout="@layout/fragment_search" />
+
+    <fragment
+        android:id="@+id/catalogFragment"
+        android:name="com.wheretogo.app.ui.catalog.CatalogFragment"
+        android:label="@string/navigation_catalog"
+        tools:layout="@layout/fragment_catalog">
+        <action
+            android:id="@+id/action_catalog_to_places"
+            app:destination="@id/placesListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/placesListFragment"
+        android:name="com.wheretogo.app.ui.catalog.PlacesListFragment"
+        android:label="Места"
+        tools:layout="@layout/fragment_places_list">
+        <argument
+            android:name="categoryName"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_places_to_detail"
+            app:destination="@id/placeDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/placeDetailFragment"
+        android:name="com.wheretogo.app.ui.detail.PlaceDetailFragment"
+        android:label="Место"
+        tools:layout="@layout/fragment_place_detail">
+        <argument
+            android:name="placeId"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_detail_to_reviews"
+            app:destination="@id/reviewsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/reviewsFragment"
+        android:name="com.wheretogo.app.ui.reviews.ReviewsFragment"
+        android:label="@string/reviews_title"
+        tools:layout="@layout/fragment_reviews">
+        <argument
+            android:name="placeId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/luckyFragment"
+        android:name="com.wheretogo.app.ui.lucky.LuckyFragment"
+        android:label="@string/navigation_lucky"
+        tools:layout="@layout/fragment_lucky">
+        <action
+            android:id="@+id/action_lucky_to_detail"
+            app:destination="@id/placeDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.wheretogo.app.ui.about.AboutFragment"
+        android:label="@string/navigation_about"
+        tools:layout="@layout/fragment_about" />
+
+</navigation>
